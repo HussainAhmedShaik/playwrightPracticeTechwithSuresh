@@ -99,6 +99,6 @@ if(await registerButtonByRole.isEnabled()){
 // verify the registration successful text is visible
 await expect(registrationSuccessfulText).toBeVisible();
 await expect(registrationSuccessfulText).toHaveText('Registration Successful');
-console.log('Registration Successful Text is visible and Verified');
+console.log('Registration Successful Text is visible and Verified'); 
 
 })
