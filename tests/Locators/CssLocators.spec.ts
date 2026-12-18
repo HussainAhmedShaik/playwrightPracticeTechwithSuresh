@@ -106,12 +106,23 @@ test("Verify CSS Loactors",async({page})=>{
     await loginButton.click();
     await page.waitForTimeout(3000);
     console.log(await page.url());
-    */
+    
     const loginButton=page.locator("input[class='submit-button btn_action'][name='login-button']").and(page.locator("input[class$='action'][name^='login']")); // bm is from class=submit-button
     await expect(loginButton).toBeEnabled();
     await loginButton.click();
     await page.waitForTimeout(3000);
     console.log(await page.url());
+    */
+
+    //sibling- using '+' bewteen tag
+    // if we use * it will trought all his sibling tag+*
+     const loginButton=page.locator("div[class*='error-message']+input"); // bm is from class=submit-button
+    await expect(loginButton).toBeEnabled();
+    await loginButton.click();
+    await page.waitForTimeout(3000);
+    console.log(await page.url());
+     
+    
    
     
 
