@@ -43,7 +43,7 @@ test("Verify CSS Loactors",async({page})=>{
 
     */
 
-    //4. starts with
+    //4. starts with using ^
     // tagname[attribute^=starting word value]
     /*
     const loginButton=page.locator("input[class^=submit-button]");
@@ -54,13 +54,65 @@ test("Verify CSS Loactors",async({page})=>{
     */
 
 
-    //5. end with
+    //5. end with using $
     // tagname[attribute$=end word value]
+    /*
     const loginButton=page.locator("input[class$=action]");
     await expect(loginButton).toBeEnabled();
     await loginButton.click();
     await page.waitForTimeout(3000);
     console.log(await page.url());
+
+    */
+
+    //6. constains suing *
+    // tag[attribute*=sub stringattribute vlaue]
+    /*
+    const loginButton=page.locator("input[class*=bm]"); // bm is from class=submit-button
+    await expect(loginButton).toBeEnabled();
+    await loginButton.click();
+    await page.waitForTimeout(3000);
+    console.log(await page.url());
+    */
+
+    //7.multiple attribute
+    // tagname[attribute1=value1][attribute2=value2]
+    /*<input 
+            class="submit-button btn_action" 
+            data-test="login-button" 
+            id="login-button" 
+            type="submit" 
+            value="Login" 
+            name="login-button" 
+            xpath="1"
+    >
+    */
+   // locator("input[class='submit-button btn_action'][name='login-button']")
+   // locator("input[class~='submit-button'][name='login-button']")
+   // locator("input[class~='submit-button'][name^='login']")
+   // locator("input[class^='submit'][name^='login']")
+   // locator("input[class$='action'][name='login-button']")
+   // locator("input[class$='action'][name$='on']")
+   // locator("input[class~='btn_action'][name='login-button']");
+   /*
+   const loginButton=page.locator("input[class='submit-button btn_action'][name='login-button']"); 
+    await expect(loginButton).toBeEnabled();
+    await loginButton.click();
+    await page.waitForTimeout(3000);
+    console.log(await page.url());
+    
+   const loginButton=page.locator("input[class='submit-button btn_action'][name='login-button']").or(page.locator("input[class$='action'][name^='login']")); // bm is from class=submit-button
+    await expect(loginButton).toBeEnabled();
+    await loginButton.click();
+    await page.waitForTimeout(3000);
+    console.log(await page.url());
+    */
+    const loginButton=page.locator("input[class='submit-button btn_action'][name='login-button']").and(page.locator("input[class$='action'][name^='login']")); // bm is from class=submit-button
+    await expect(loginButton).toBeEnabled();
+    await loginButton.click();
+    await page.waitForTimeout(3000);
+    console.log(await page.url());
+   
     
 
 
