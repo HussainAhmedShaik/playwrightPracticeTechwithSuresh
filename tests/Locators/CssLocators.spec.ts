@@ -65,7 +65,7 @@ test("Verify CSS Loactors",async({page})=>{
 
     */
 
-    //6. constains suing *
+    //6. constains substring *
     // tag[attribute*=sub stringattribute vlaue]
     /*
     const loginButton=page.locator("input[class*=bm]"); // bm is from class=submit-button
