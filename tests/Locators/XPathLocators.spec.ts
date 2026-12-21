@@ -38,6 +38,16 @@ test("Xpath Locators Demo ",async({page})=>{
         console.log(pt);
     }
 
+    //start with
+    const buildingProducts:Locator=page.locator("//h2/a[starts-with(@href,'/build')]");//returns multiple elements
+    const count:number=await buildingProducts.count()
+    expect(count).toBeGreaterThan(0);
+
+
+    //text functiom
+    
+    
+
 
 
 
